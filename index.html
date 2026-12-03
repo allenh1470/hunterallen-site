@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunter Allen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field scientist's home page — direct, outdoorsy, quietly precise.
+   IDEA: a split lake-sediment core — laminated bands of rock flour divide the page like strata.
+   PICTURE: full-bleed glacial-lake hero, then a hand-drawn Alaska field map with clickable sites.
+   COLOUR and TYPE: glacial-flour turquoise leads, deep slate supports, coral flags the sites; Barlow Condensed + Source Sans 3.
+   LAYOUT: hero, about, research, map, papers, teaching & outreach, photo strip, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#0d171b);--card:light-dark(#ffffff,#15232a);--ink:light-dark(#13232a,#e4eeed);--mute:light-dark(#4c5f66,#9fb4b6);--glac:light-dark(#1f8f8b,#56c6bf);--glac2:light-dark(#d6efed,#163a3d);--slate:light-dark(#23414d,#0a1215);--flag:light-dark(#d9472f,#ff7a5f);--line:light-dark(#d5e0df,#24363d);--land:light-dark(#eeebe2,#26353a);--sea:light-dark(#cfe7e6,#10282d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(34px,4.5vw,48px);font-weight:700}h3{font-size:24px;font-weight:600}
+a{color:var(--glac)}img{max-width:100%;display:block}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.strata{height:18px;background:repeating-linear-gradient(180deg,var(--glac2) 0 3px,var(--line) 3px 4px,transparent 4px 7px,var(--glac) 7px 8px,var(--glac2) 8px 12px,var(--mute) 12px 13px,var(--glac2) 13px 18px);opacity:.85}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--slate) 94%,transparent);color:#eaf4f3;backdrop-filter:blur(6px)}
+.nav b{font:700 22px "Barlow Condensed",sans-serif;margin-right:auto;letter-spacing:.01em}
+.nav a{color:#eaf4f3;text-decoration:none;font-size:15px;padding:8px 2px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--glac)}
+@media(max-width:700px){.nav .links{display:flex;gap:14px;overflow-x:auto;width:100%}.nav .links a{flex:none}}
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;color:#fff;background:#18343a}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0;transition:opacity 1.6s ease}.slides img.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,24,0) 35%,rgba(8,20,24,.78))}
+.hero .t{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1180px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(56px,10vw,120px);font-weight:700;margin:0}
+.hero p{font-size:clamp(18px,2.2vw,24px);max-width:36ch;margin:.3em 0 0}
+.hero .tag{display:inline-block;margin-top:18px;font-size:15px;padding:6px 12px;border:1px solid rgba(255,255,255,.5);border-radius:99px}
+</style>
+<nav class="nav" aria-label="Main">
+  <b>Hunter T. Allen</b>
+  <div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#map">Field map</a><a href="#papers">Publications</a><a href="#teaching">Teaching &amp; outreach</a><a href="#photos">Photos</a><a href="#contact">Contact</a><a href="Hunter_Allen_CV.pdf" target="_blank" rel="noopener">CV</a></div>
+</nav>
+<header class="hero">
+  <div class="slides" id="slides">
+    <img class="on" src="img/dsc06158.jpg" alt="Rainbow over a turquoise glacier-fed lake in Alaska" fetchpriority="high">
+    <img src="img/dsc05190.jpg" alt="Turquoise glacial lake" loading="lazy">
+    <img src="img/dsc04135.jpg" alt="Crossing glacier ice" loading="lazy">
+    <img src="img/dsc04787.jpg" alt="Coring raft on a glacial lake" loading="lazy">
+    <img src="img/dsc06246.jpg" alt="Glacier-fed lake below mountains" loading="lazy">
+  </div>
+  <div class="t">
+    <h1>Hunter Allen</h1>
+  </div>
+</header>
+<div class="strata" aria-hidden="true"></div>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about figure{margin:0}.about figure img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about p{max-width:66ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px;padding:0;list-style:none}
+.facts li{border-top:3px solid var(--glac);padding-top:8px}
+.facts b{display:block;font:600 20px "Barlow Condensed",sans-serif}
+@media(max-width:640px){.about{grid-template-columns:1fr}.about figure{max-width:300px}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <figure><img src="img/headshot2.jpg" alt="Hunter Allen smiling in a rain shell below glaciated peaks"></figure>
+  <div>
+    <h2>About</h2>
+    <p>Hunter Allen is a PhD candidate in Earth Science &amp; Environmental Sustainability at Northern Arizona University, advised by Dr. Darrell Kaufman. He studies proglacial lakes in Alaska, using rock flour (the fine sediment that glaciers grind from bedrock) as a proxy for glacier change through the Holocene.</p>
+    <p>His dissertation uses the physical, biological, and geochemical properties of glacier-fed lake sediments to reconstruct past glacier change. The work has taken him to remote regions of southern, western and central Alaska. Hunter has an extensive laboratory skill set using radiocarbon, short-lived isotope, optically stimulated luminescence, hyperspectral imaging, bulk sediment analysis, biogenic silica, and stable isotopes. He has collaborated with the US Geological Survey, and professors around the US and internationally on paleolimnology, climatology, seismology and tephrochronology research.</p>
+    <p>He received his MS in Geosciences from the University of Massachusetts Amherst (2023), working with Dr. Julie Brigham-Grette and the Yup'ik and Cup'ik communities of Kongiganak and Mekoryuk on the Yukon-Kuskokwim Delta, and his BS in Environmental Science from Sierra Nevada University (2021). Outside of science he is usually whitewater kayaking, mountain biking, playing ultimate frisbee, climbing, hiking or cooking.</p>
+    <ul class="facts">
+      <li><b>PhD, Northern Arizona University</b>Earth Science &amp; Environmental Sustainability · expected May 2027</li>
+      <li><b>MS, UMass Amherst</b>Geosciences · 2023</li>
+      <li><b>BS, Sierra Nevada University</b>Environmental Science, Earth Science concentration · summa cum laude</li>
+    </ul>
+  </div>
+</div></section>
+<div class="strata" aria-hidden="true"></div>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px;margin-top:28px}
+.res article{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.res article img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.res .b{padding:18px 20px 22px}
+.res .k{font-size:14px;color:var(--glac);font-weight:600;margin:0 0 4px}
+.res p{margin:.4em 0}
+.lede{max-width:70ch;font-size:19px}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <h2>Research</h2>
+  <div class="res">
+    <article><img src="img/eklutna_r_canyon_exposure.jpg" alt="Sediment exposure in the Eklutna River canyon" loading="lazy"><div class="b">
+      <p class="k">Chapter 1 · published 2026</p><h3>Holocene glacier fluctuations at Eklutna Lake</h3>
+      <p>A 9.6 kyr, 11.15 m multi-proxy sediment record from an ice-distal proglacial lake in the Chugach Mountains. Grain size, geochemistry and productivity indicators, dated with radiocarbon, event markers and tephra (including two newly documented tephras), show glaciers were likely absent or confined to cirques until 5.5 ka, then expanded stepwise to near-modern limits by ~4 ka.</p>
+      <p><a href="https://doi.org/10.1016/j.quascirev.2026.110107">Quaternary Science Reviews 390, 110107</a></p></div></article>
+    <article><img src="img/dsc04787.jpg" alt="Coring raft on a glacial lake" loading="lazy"><div class="b">
+      <p class="k">Chapter 2 · in preparation</p><h3>Allison Lake and a Northeast Pacific climate shift</h3>
+      <p>A late Holocene glacier reconstruction from Allison Lake, near Valdez, that points to a major Northeast Pacific climate shift around 1,500 years ago. The same cores also record shaking near the epicentre of the 1964 Great Alaska Earthquake, studied with USGS collaborators.</p>
+      <p class="small">Target journal: Geophysical Research Letters</p></div></article>
+    <article><img src="img/dsc06246.jpg" alt="Turquoise glacier-fed lake below mountains" loading="lazy"><div class="b">
+      <p class="k">Chapter 3 · in preparation</p><h3>Linking lake sediments to glacier change across Alaska</h3>
+      <p>Surface sediments from proglacial lakes across Alaska, compared with modelled glacier coverage of each catchment, test how directly rock-flour proxies track the size of the ice upstream, which is key to reading older records with confidence.</p>
+      <p class="small">Target journal: Communications Earth &amp; Environment</p></div></article>
+    <article><img src="img/img_7197.jpg" alt="Sampling a coastal dune bluff on Nunivak Island" loading="lazy"><div class="b">
+      <p class="k">MS thesis · UMass Amherst, 2023</p><h3>Paleoenvironments of the outer Yukon-Kuskokwim Delta</h3>
+      <p>Loess exposures at Kongiganak and Mekoryuk record a loess plateau built during Marine Isotope Stage 3, refining relative sea-level history. On Nunivak Island, the first late Holocene lake record (core MK07, with charcoal) and dune chronologies give early estimates of long-term coastal erosion.</p></div></article>
+  </div>
+</div></section>
+<div class="strata" aria-hidden="true"></div>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.mapbox{background:var(--sea);border-radius:8px;overflow:hidden;border:1px solid var(--line);position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:light-dark(#7f9499,#4f676d);stroke-width:1;stroke-linejoin:round}
+.bord{fill:none;stroke:light-dark(#a7928a,#6a5a55);stroke-width:1.2;stroke-dasharray:5 4}
+.grat{fill:none;stroke:light-dark(#9fc6c5,#1f454b);stroke-width:.8}
+.pin{cursor:pointer}.pin circle{fill:var(--flag);stroke:#fff;stroke-width:2.5;transition:r .2s}
+.pin text{font:700 15px "Source Sans 3",sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin.on circle{fill:var(--slate);stroke:var(--flag);stroke-width:4}
+.pin:focus{outline:none}.pin:focus-visible circle{stroke:var(--glac);stroke-width:5}
+.lbl{font:600 17px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.inset{display:block;width:100%;height:auto;background:var(--sea);border:1px solid var(--line);border-radius:8px}
+.below .detail{margin-top:0}
+.sites{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sites button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+.sites button:hover{background:var(--glac2)}.sites button:focus-visible{border-color:var(--glac)}
+.sites button[aria-pressed=true]{background:var(--card);border-color:var(--flag)}
+.sites .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--flag);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.sites .n.o{background:var(--glac)}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px}
+.detail img{width:100%;aspect-ratio:16/10;object-fit:cover}.detail .b{padding:14px 16px}.detail h3{margin-bottom:.2em}
+.subh{font:600 18px "Barlow Condensed",sans-serif;margin:18px 0 6px;color:var(--mute)}
+@media(max-width:860px){.mapgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.below{grid-template-columns:1fr}.lbl.sea{display:none}}
+</style>
+<section class="band" id="map"><div class="wrap">
+  <h2>Where the work has been</h2>
+  <div class="mapgrid">
+    <div><div class="mapbox">
+      <svg id="ak" viewBox="60 30 900 640" role="img" aria-label="Map of Alaska with numbered field sites">
+        <path class="grat" d="M0,68L44,0M0,385L70,229L173,0M91,700L208,279L285,0M304,700L351,307L389,0M509,700L498,314L488,0M717,700L643,298L589,0M936,700L785,261L695,0M1000,357L920,203L813,0M0,630L3,631L22,638L42,644L61,650L81,656L101,662L121,668L141,673L161,677L181,682L202,686L222,690L242,693L263,697L283,700L286,700M651,700L654,700L674,697L695,693L715,690L735,686L755,682L776,677L796,673L816,668L836,662L855,656L875,650L895,644L915,638L934,631L953,624L973,616L992,608L1000,605M0,460L5,462L22,469L39,475L57,482L74,488L91,493L109,499L126,504L144,509L161,514L179,519L197,523L215,527L232,530L250,534L268,537L286,540L304,542L323,545L341,547L359,549L377,550L395,551L414,552L432,553L450,553L468,554L487,553L505,553L523,552L541,551L560,550L578,549L596,547L614,545L632,542L650,540L668,537L686,534L704,530L722,527L740,523L758,519L776,514L793,509L811,504L828,499L846,493L863,488L880,482L897,475L914,469L931,462L948,455L965,447L981,440L998,432L1000,431M0,284L8,288L23,295L37,302L52,308L66,314L81,320L96,326L111,331L126,337L141,342L156,347L171,351L186,356L202,360L217,364L232,367L248,371L263,374L279,377L295,380L310,382L326,384L342,386L358,388L373,390L389,391L405,392L421,393L437,394L453,394L468,394L484,394L500,394L516,393L532,392L548,391L563,390L579,388L595,386L611,384L626,382L642,380L658,377L673,374L689,371L704,367L720,364L735,360L750,356L766,351L781,347L796,342L811,337L826,331L841,326L856,320L870,314L885,308L900,302L914,295L928,288L942,281L957,274L971,267L984,259L998,251L1000,250M0,102L7,106L19,113L30,120L42,126L54,133L66,139L78,145L90,150L103,156L115,161L127,167L140,172L152,177L165,181L178,186L190,190L203,194L216,198L229,202L242,205L255,209L268,212L281,215L295,217L308,220L321,222L334,224L348,226L361,228L374,229L388,231L401,232L415,233L428,233L441,234L455,234L468,234L482,234L495,234L509,233L522,233L536,232L549,231L562,229L576,228L589,226L602,224L616,222L629,220L642,217L655,215L669,212L682,209L695,205L708,202L721,198L734,194L746,190L759,186L772,181L784,177L797,172L809,167L822,161L834,156L846,150L859,145L871,139L883,133L894,126L906,120L918,113L930,106L941,99L952,92L964,85L975,77L986,69L997,61M142,0L147,2L157,7L167,12L177,16L188,21L198,25L208,29L219,33L229,36L240,40L250,43L261,46L271,49L282,52L293,55L304,58L314,60L325,62L336,64L347,66L358,68L369,69L380,71L391,72L402,73L413,74L424,75L435,75L446,76L457,76L468,76L479,76L491,76L502,75L513,75L524,74L535,73L546,72L557,71L568,69L579,68L590,66L601,64L611,62L622,60L633,58L644,55L655,52L665,49L676,46L687,43L697,40L708,36L718,33L728,29L739,25L749,21L759,16L769,12L780,7L790,2L794,0"/>
+        <path class="land" d="M128,0l4,7l4,3l4,6l4,4l4,4l2,5l3,10l3,4l3,5l4,5l2,6l2,5l0,5l0-7l4,8l0,4l4,3l15,23l0,4l-4,5l4,0l1,5l-3,5l0,4l-1,6l-4,4l4,3l0,5l5,0l-2,7l4-3l0-5l-2-4l4-4l1-5l-2-4l6,0l4,0l4,4l-3,3l4,1l4,2l-4-4l5,1l3,3l6,3l2,4l1,6l4,6l3,6l3,4l3,4l1,4l-5,0l-4,2l-4,6l-5,1l-3-4l0,6l-4,0l-5-2l-4-3l-3-4l-4-2l3,8l0,6l-6,0l4,2l0,6l-6,2l-4,0l-1,4l-2,4l5,4l0,4l-5-1l-1-4l-2,4l-4,2l-1-5l-4,1l-3-3l-2-6l-4-6l-5-5l-4-2l-3-5l0-4l2-6l0-4l-1-4l-4-4l-4-4l-8,0l-11-3l-1-4l2-5l-2-5l1-5l4-2l4-5l-4,2l-4-2l1-4l-3,3l-5,1l-4,3l-2,6l2,5l0,4l-3,3l-5,5l-7,3l-6,2l-4,2l-4,0l-7,1l-5-3l-6-5l-2-8l-1-4l-6-4l4,3l1,6l-5-2l-4-1l-4-7l-5,2l-5-1l-4-2l-8-1l8,2l7,3l4-1l4,3l-1,4l-4,2l6,0l3,3l4-1l5,0l-3,6l-2,4l2,6l2,4l4-2l1,8l-1,4l0,5l-2,5l-5,0l3,4l-2,4l3-4l0,5l0,4l2,5l-2,4l-1,5l1,4l-4,4l-5,3l-3,4l-12-14l-4-3l-4-2l2-4l-2-4l-4,3l2,4l-4-1l-4,0l-4,1l-15,1l-4,0l-3-210zM1000,589l-4,1l-3-4l0,5l-4,1l-4,2l-4,1l-4,1l3-4l5-4l-8,4l-4-1l2-4l-4-3l-8,6l-6,1l-4-1l-4-1l-4-5l-1-5l2-7l8-5l4-3l-6,2l-5,2l-3,6l-1,4l-4-3l-3-5l0-7l-3-6l3-5l4-5l6,2l5,3l-3-3l-5-2l-3-3l2-6l-1-4l0,5l-5,11l-3,3l-2,6l1,7l-1,5l-4-5l-4-4l4-7l-2-4l-3,4l-2-8l0-6l-5,1l-6-8l-4-2l-4-1l-5,0l-3-4l0-4l4-4l0,5l8,2l3-3l5,0l5,3l-5-4l-5,1l-5,1l-4-4l-1-4l3-3l-4-1l-2,4l-3,3l-1,5l1,5l-2,5l-1,4l-6-4l-4-3l-7-1l-1-7l1-4l-1-4l4-4l-5,2l-5-2l-4-3l0-4l-1-4l2-6l1-9l1-7l2-7l-4,0l0,6l0,7l-2-4l-3-6l-2-5l-1-4l-1-4l0,4l1,4l1,4l3,3l1,9l1,5l-1,5l-3,3l-6,0l-3-3l-2-4l-2-5l4-3l-4-4l-1-5l-4-5l-4-4l0-4l-3,3l-5,5l-3,3l1,4l0,6l-4,0l-2-4l1-4l1-11l4-3l-5,1l-4-4l-5-2l-3-3l-4-4l-4-1l-3-3l-13-4l-1-5l-3-6l-3-3l5-1l4,2l-6-4l-3-4l6-1l-6-1l-3,4l-4-4l-3-4l-2-5l1-6l-2,7l-6-1l-6-1l-4-6l-3-4l-5-8l-3-4l-2-6l-1,4l3,6l3,6l2,4l3,5l4,7l-1,4l-4-1l-4-3l-5,2l-1-6l-5-6l3-4l-4,1l-2-4l1,4l1,4l-4-1l-4-2l-5-1l-3,5l6-1l4,3l4,3l5,2l1,4l-6,3l-3,3l-4-1l-12-6l-5-3l-3-4l-7-5l-5-1l-6-3l-8-2l-4-2l-4-2l3-6l-2-5l1-4l3,3l1,4l1,4l0-4l0-4l-4-4l-6,7l-5,4l-7,1l-11-3l0-4l-3-3l-1,4l-9,0l-8,0l-6,0l-8,3l-5,2l-5,0l-2-4l-5-1l-4-2l-2-6l1-4l-5,5l-4,2l-6-2l0-5l-7,0l-5-1l1-4l-4-2l0-5l5-2l-5,0l-4,4l-5,0l-3,3l-4,1l-5-1l3-9l-3,4l-4,1l-1,4l-1,4l2,4l0,4l-5,2l5-1l4-1l1,4l-3,3l0,6l-3,6l-5,1l-4,0l-4-1l-3-3l0,4l-2,7l-2-4l-1,4l-4-1l-3,7l-4,2l-3,3l-3,3l-5,1l-5,3l-4,1l-4-2l1-4l3-3l5-2l3-3l3-5l-6,4l-6-1l0-7l3-6l2-4l2-8l-1-6l7-6l7-6l4,2l5,0l4,0l7,2l-5-3l-8-4l1-4l3-4l6-5l-5,1l-3,4l-4,3l-5,0l-7,3l-4,3l-4,3l-5,3l0,5l-4,2l-4,5l0,4l-4,4l-4,1l-4-2l5,4l1,5l-3,4l-4,1l1,5l-5,2l-5,0l-2,4l-5,5l-1,4l0,4l5,1l6,4l1,4l-4,6l-4,1l-3,4l-1,4l-4,2l1,4l-6,1l-7,3l-3,4l-3,3l-5,2l-3,5l-4,0l-3,3l-5,3l1,4l-2,4l-3,3l-4,1l-4,3l-4,1l-4,4l-4,1l-5,1l-3,3l-4,1l-3,3l4,2l-3,6l-5,1l-13,5l-3,5l-1-4l-4,0l-7,3l-5,3l-4,0l-4,1l-4,2l-5,1l0-5l4,0l-4-4l-4,2l-2,4l-5,7l-4,1l-4,2l-2-5l-2,4l-5,3l-4-4l-1,4l-4,2l1-5l1-4l5-2l5-2l5-4l4-4l4-3l4-3l5-2l9-2l4,2l1,6l5-2l4,3l-1-5l0-4l3-5l4-5l7-4l10-3l5-5l4,2l2-4l2-5l5-6l5-3l3-3l4,0l0-4l2-8l0-5l3-3l5-1l-4-1l-2-4l2-5l4-4l5-3l1-7l2-5l-3,4l-3,4l-9,3l-6,3l-5-1l-1-4l-1-5l5-1l-3-4l-3,3l-4,0l-1,6l0,9l-3,3l-6-11l-4-6l-4,2l-4-3l-3-5l-5,2l-5,2l-5,2l-3,4l-6,1l-7-2l6-2l2-6l3-6l-4,1l-2-7l3-3l2-4l-1-7l-2-9l-1-6l-2-4l3-5l3-5l-6,6l-3,3l1,4l-1,5l-6,2l-6,2l-7,0l-4-1l-3-3l-3-9l-2-6l-4-2l-1-4l-5-3l7-5l2-4l4,0l4,4l0,5l5-3l3,3l4,1l1-4l-6-3l4,0l-5,0l-7-2l-4-3l-5,0l2-4l-1-5l-3-3l-1,5l-4-3l0-4l-2-4l1-4l-4-1l1-4l5,1l-3-3l4-2l2-4l1-4l5-6l5-4l5-1l5-4l-3-4l1-4l3-3l4,1l-1-4l6-3l5,3l1,4l4,2l4-1l4-3l8-7l4-2l8,4l6-2l3-3l3-5l-1-4l0-10l-3-5l-4-2l5-2l4-1l1-4l-1-5l-7,1l-5,1l-5,1l-7,6l-7-7l2,4l-6-2l-11-3l-5,1l-5,1l-5-3l-9-4l-4-5l2-6l-4-7l4-1l5-3l-4-3l-10-5l-6-6l0-5l6,0l7-2l6-4l5-2l4,1l4,2l0-5l6-4l5,0l5-2l8-1l4,1l-1,4l-3,6l2,7l6,1l4,0l4,2l5,0l5,1l4-5l4,1l-3-6l-4,0l0-4l-3-6l-4-5l3-4l2,5l1,5l4,7l4-1l6,5l7,0l1-5l-5-2l-5-2l-5,3l-3-4l-2-5l3-4l-3-4l-5,0l-4-1l-10-4l-2-6l0-7l-2-4l-12-16l-6-5l-3-5l-6-4l4-1l4-4l2-7l9,0l5,0l9,0l5-2l5-3l4-5l3-8l2-4l9-10l3-3l3-3l-1,4l10-2l5-3l6-5l0,4l-1,4l3-3l6-2l-4,0l-2-4l3-4l5-3l-1,4l4-1l4,1l6-1l5-3l3-3l4-5l6-5l6,7l2,4l-6,4l3,3l6-5l4-2l3,3l1,4l4,2l3-3l4,0l8,1l5,1l-2,6l4,3l4,0l6,4l6-3l4,2l4-2l4,0l8,2l4,3l5,0l3,3l8,1l8-1l5,0l5,3l9,1l6-3l5-2l4-1l6,2l5,4l7,2l4,4l4-1l7,0l5-1l9,1l7,5l5,3l6,2l7,3l7,1l7-2l10,4l-2-4l-6-1l3-4l-4-1l0-8l5-1l0-4l3-3l4,0l-1-5l4,0l4,2l-1,4l0,4l4-5l4-2l2-4l0-4l4-2l4-3l4-7l4-2l1-4l2-4l5-1l4-1l1-4l3,3l-7,12l-2,4l-4,4l-7,4l-1,5l-2,4l-3,3l-2,5l-1,5l-1,4l3,3l5-4l-2-5l1-5l3-3l2-4l0-4l5-2l4-1l2,5l1-8l1-6l7-8l4-4l1,4l4-3l2-6l-1-4l4-6l-4-2l-3-4l3-3l7,3l4,3l4,5l4,5l3,3l6,4l5,2l5,0l3-4l-3-3l-2-5l1-4l1-5l-1-4l4,2l3,6l4,1l0,7l2,4l7-4l2-5l0-5l-1-4l3-3l6-3l4-1l5-1l5,1l10,3l5,0l12-3l5,1l6,1l9-2l9-3l5-2l-4-2l30,0l3,4l-6,6l-2,6l2,4l-1,4l4,0l6-2l5-1l4-2l7-4l4-2l3-3l4-4l3-3l3-3l52,0l5,1l6,3l4,0l-7-3l9-1zM801,456l-4-1l0-6l4,2l3,3zM803,465l-5-2l1-4l4,0l2,4zM587,393l1-4l3-3l-2,4zM198,238l5,3l6-1l5,1l2,4l3,5l4,5l6,1l2,5l-5,0l-4-1l-3,3l-3,3l0-5l-4-4l-1-4l-3-4l-4-3l-5,0l-5,1l-3-4l1-5l4-4zM248,358l5,2l1,5l-1,4l1,4l-6,1l-3,3l-4-2l-4-2l-4-5l-4-5l-2-4l10,2l4-3l4,0zM453,463l4,0l4,0l-1,4l4,3l-1,4l-5,1l-4-1l2,4l-5,3l-5,1l-4,3l-4,3l0,6l-4,3l3-7l-5-1l1-4l-5,0l3,4l-3,3l-3-4l-1-6l-2-4l3-7l5-2l4,0l2,6l2,4l0-4l-1-5l0-5l1-4l4,4l5-1l1-5l4,1zM260,536l1,6l3,3l-4-1l-3,3l-10-1l-6,3l-5,2l-4-2l-1-4l4-3l5-6l5,0l8-3l5,1zM801,489l-2,4l-1,4l-4-4l4-2zM839,493l3,3l-3,3l-2-4l-3-4zM816,466l1,5l-4,1l-5-2l-3-4l2-4l1-7l4,3l3,4zM841,479l1,7l-5,1l-3-3l-2,4l-1,5l-3-6l0-5l-1-10l5-6l6,5l3,5zM787,445l5-1l3,3l1,5l-5-1l2,4l2,4l-4,2l-4,1l-3-7l-3-4l-3-3zM814,507l4-2l1,5l-4,1l-5-4l-4-4l-3-3l0-4l4,2l3,3zM556,376l4,0l-4,4l-4,0l1-4zM536,398l0-4l4-6l4-7l4,1l-6,7l-1,4l-3,3zM451,486l-4,3l-2-4l7-1zM311,533l3,3l-4,2l-1-5zM325,541l-6,5l1-5l4-2zM211,556l-4,0l0-4l4,0l3,3zM149,329l3,3l3,3l-6-1l-3-6l0-4zM757,441l4,6l5,9l3,7l1,5l1,4l-4,1l-2-4l-2-4l-3-3l-4-2l-1-4l1-4l-4-4l-3,5l-3,3l-2-7l1-4l2-6l7,1zM755,415l4,0l7,3l3,3l3,5l-3-3l-4-5l-1,4l5,4l3,4l1,4l-1,5l-2,6l-3,4l-3-4l0-8l-3-4l-3-5l-3-7l-2-5l-3-5l4,2zM738,417l3,3l-1,4l4-4l4-1l4,2l1,6l-4,1l5,2l3,4l-3,3l-8-3l-1,6l-4,2l-5-6l-6-4l-4-3l0-4l2-5l4,3l2-4zM789,466l4,0l4,0l2,4l7,3l4,2l4,5l4,4l-4,0l-1,4l7,0l3,3l4,2l1,5l1,4l1,5l-5-1l-3-3l-4-1l-2-4l0,4l-5-4l-4-3l-2-6l-4-2l-5-1l-4-2l4-2l2-5l-5-1l-4,2l2-4l-1-4zM778,453l4,2l1,4l-1,4l2,6l0,5l-3,3l-3-10l-3-5l-3-4l0-6l4-1zM461,446l4,0l4,2l-2,4l-4-1l-4,4l-4,2l-9-1l4-6l5-1l-1-4l4-1zM167,570l-6,2l-5,4l-6,2l-7,2l5-4l2-4l4-3l4,1l1-4l5-3l4,0l3,3zM196,559l4-2l1,4l-4,2l3,3l-4,2l-4,1l-4,2l-6,1l-4,1l-5,1l-3-3l5-1l7-1l3-4l4-1l-2-4l0-4l5-1l4,0zM53,577l7,3l-5,0l-5-2l-4-1l5-1zM31,572l-11-2l7-1l5,0l4,0l5-1l3-4l2,4l-4,2l-5,3zM825,529l6-1l4,4l1,4l-6,6l7-2l0-4l-2-6l5-4l2,7l0,4l1,4l2,7l-1,4l-5,4l-7,0l-1-4l4,0l-4-2l-4-1l-6-7l-2-4l-2-7zM850,552l4,5l-2,5l2,4l6,0l-1,4l4,3l4,1l4,4l-6,1l-4-4l-6-2l-7-5l-4-3l0-4l-6-1l5-4l4-4zM1000,626l-4,1l-6,1l-4-2l7-6l-4,1l-4,0l-5-4l-4,0l-3,3l-4-1l-1-4l-4,2l-6-1l-3,3l-2-5l-3-4l5-3l4,1l-3-4l-5,0l-1,4l-5,1l-4-1l-3-4l4-5l8-2l11,2l11,0l10-2l8-1l5-1l5,1l0,30zM870,520l-1,4l-4-1l-4,1l3-5l4-1zM885,542l-8-4l-6-2l-2-4l5,0l4,2l8,5zM911,540l4,9l1,4l0,6l-4-3l-2-4l-1-5l-5,2l-3-4l-3-3l1-4l-1-5l4,1l5,2zM984,625l-4,0l-3-3l3-3l4,4zM908,556l-4-1l-4-4l5,0zM938,580l-6-3l2-4l3,3zM920,555l-3-4l-2-4l3-4l1,7l1,4z"/>
+        <path class="bord" d="M859,488l-3,8M591,77l2,9l1,9l2,9l2,9l1,9l2,9l1,9l2,10l1,9l2,9l1,9l2,9l1,9l2,10l1,9l2,9l1,9l2,9l1,9l2,10l2,9l1,9l2,9l1,9l2,10l1,9l2,9l1,9l2,9l1,10l2,9l1,9l4,1l4,0l5-1l4,1l4-5l7-2l2,5l3,5l6,2l1,4l4,2l5,4l4,2l5,4l4,5l2,6l3-3l5-5l5-3l1-4l-1-6l1-5l5-3l3-3l3-3l5,2l4,3l1,4l3,4l5,2l4,3l3,3l3,3l5,2l6,3l6,5l3,5l4,4l3,3l5,5l3,3l4,4l6,5l1,4l5,2l1,6l4,1l3,6l4-2l5,2l5,1l7,0l5,2l6,3l4,1l1,4"/>
+        <text class="lbl sea" x="560" y="560" fill-opacity=".6">Gulf of Alaska</text>
+        <text class="lbl sea" x="110" y="470">Bering Sea</text>
+        <text class="lbl sea" x="720" y="230">Yukon</text>
+        <text class="lbl sea" x="492" y="368" text-anchor="end" style="font-size:14px;font-style:italic">Anchorage</text><circle cx="500" cy="354" r="4" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <g id="akpins"></g>
+      </svg>
+    </div>
+    <div class="below" id="belowslot">
+      <svg class="inset" id="na" viewBox="0 0 600 520" role="img" aria-label="Inset map of North America with labs and campuses">
+        <path class="grat" d="M0,64L56,3L58,0M0,231L19,198L110,42L134,0M23,520L57,419L115,241L171,70L194,0M190,520L198,449L217,263L236,84L245,0M350,520L342,449L322,263L303,84L295,0M516,520L483,419L425,241L369,70L346,0M600,334L521,198L430,42L405,0M600,130L484,3L482,0M600,4L595,0M0,501L3,503L11,505L19,508L27,511L34,513L42,516L50,518L57,520M483,520L490,518L497,516L505,513L513,511L521,508L529,505L537,503L544,500L552,497L560,494L567,491L575,488L583,484L590,481L598,478L600,476M0,419L2,419L9,422L15,425L22,428L29,430L36,433L43,435L50,437L58,440L65,442L72,444L79,446L86,448L93,450L100,452L108,454L115,455L122,457L130,458L137,460L144,461L151,462L159,464L166,465L173,466L181,467L188,468L196,469L203,469L210,470L218,471L225,471L233,471L240,472L248,472L255,472L262,472L270,472L277,472L285,472L292,472L300,472L307,471L314,471L322,471L329,470L337,469L344,469L351,468L359,467L366,466L374,465L381,464L388,462L396,461L403,460L410,458L417,457L425,455L432,454L439,452L446,450L454,448L461,446L468,444L475,442L482,440L489,437L496,435L503,433L510,430L517,428L524,425L531,422L538,419L545,417L552,414L559,411L565,408L572,404L579,401L585,398L592,395L599,391L600,390M0,330L2,331L8,334L14,337L20,340L26,342L32,345L38,347L45,350L51,352L57,354L63,356L69,359L76,361L82,363L88,365L94,366L101,368L107,370L114,372L120,373L126,375L133,376L139,378L146,379L152,380L159,382L165,383L172,384L178,385L185,386L191,387L198,387L204,388L211,389L217,389L224,390L230,390L237,391L244,391L250,391L257,391L263,392L270,392L276,392L283,391L290,391L296,391L303,391L309,390L316,390L322,389L329,389L336,388L342,387L349,387L355,386L362,385L368,384L375,383L381,382L388,380L394,379L401,378L407,376L413,375L420,373L426,372L433,370L439,368L445,366L452,365L458,363L464,361L470,359L477,356L483,354L489,352L495,350L501,347L507,345L513,342L519,340L525,337L531,334L537,331L543,329L549,326L555,323L561,320L567,316L573,313L578,310L584,307L590,303L595,300L600,297M0,236L3,238L8,240L13,243L18,246L23,248L28,251L33,254L38,256L43,258L48,261L54,263L59,265L64,268L69,270L75,272L80,274L85,276L91,278L96,280L102,281L107,283L112,285L118,286L123,288L129,290L134,291L140,292L145,294L151,295L157,296L162,297L168,298L173,300L179,301L185,301L190,302L196,303L202,304L207,305L213,305L219,306L224,306L230,307L236,307L241,307L247,308L253,308L258,308L264,308L270,308L276,308L281,308L287,308L293,308L298,307L304,307L310,307L315,306L321,306L327,305L332,305L338,304L344,303L349,302L355,301L361,301L366,300L372,298L378,297L383,296L389,295L394,294L400,292L405,291L411,290L416,288L422,286L427,285L433,283L438,281L444,280L449,278L454,276L460,274L465,272L470,270L476,268L481,265L486,263L491,261L497,258L502,256L507,254L512,251L517,248L522,246L527,243L532,240L537,238L542,235L547,232L552,229L557,226L562,223L566,220L571,217L576,213L580,210L585,207L590,204L594,200L599,197L600,196M0,136L4,139L7,141L11,144L15,147L19,149L23,152L28,155L32,157L36,160L40,162L44,165L48,167L53,169L57,171L61,174L65,176L70,178L74,180L78,182L83,184L87,186L92,188L96,190L101,192L105,193L110,195L114,197L119,198L123,200L128,201L132,203L137,204L142,206L146,207L151,208L155,210L160,211L165,212L169,213L174,214L179,215L184,216L188,217L193,218L198,218L203,219L207,220L212,220L217,221L222,222L227,222L231,223L236,223L241,223L246,224L251,224L255,224L260,224L265,224L270,224L275,224L279,224L284,224L289,224L294,224L299,223L304,223L308,223L313,222L318,222L323,221L328,220L332,220L337,219L342,218L347,218L351,217L356,216L361,215L366,214L370,213L375,212L380,211L384,210L389,208L394,207L398,206L403,204L407,203L412,201L417,200L421,198L426,197L430,195L435,193L439,192L444,190L448,188L453,186L457,184L461,182L466,180L470,178L474,176L479,174L483,171L487,169L491,167L496,165L500,162L504,160L508,157L512,155L516,152L520,149L524,147L528,144L532,141L536,139L540,136L544,133L548,130L552,127L555,124L559,121L563,118L567,115L570,112L574,108L577,105L581,102L584,99L588,95L591,92L595,89L598,85L600,83M17,45L20,47L23,50L26,53L29,55L32,58L35,60L39,63L42,65L45,67L48,70L51,72L54,74L58,77L61,79L64,81L68,83L71,85L74,87L78,89L81,91L84,93L88,95L91,97L95,99L98,101L102,103L105,104L109,106L113,108L116,110L120,111L123,113L127,114L131,116L134,117L138,119L142,120L146,121L149,123L153,124L157,125L161,126L164,127L168,128L172,129L176,130L180,131L184,132L187,133L191,134L195,135L199,136L203,136L207,137L211,138L215,138L219,139L223,139L226,140L230,140L234,141L238,141L242,141L246,142L250,142L254,142L258,142L262,142L266,142L270,142L274,142L278,142L282,142L286,142L290,142L294,142L298,141L301,141L305,141L309,140L313,140L317,139L321,139L325,138L329,138L333,137L337,136L341,136L345,135L348,134L352,133L356,132L360,131L364,130L368,129L371,128L375,127L379,126L383,125L387,124L390,123L394,121L398,120L402,119L405,117L409,116L413,114L416,113L420,111L423,110L427,108L431,106L434,104L438,103L441,101L445,99L448,97L452,95L455,93L459,91L462,89L465,87L469,85L472,83L475,81L479,79L482,77L485,74L489,72L492,70L495,67L498,65L501,63L504,60L507,58L510,55L513,53L516,50L519,47L522,45L525,42L528,39L531,37L534,34L537,31L539,28L542,25L545,22L548,20L550,17L553,14L555,11L558,8L560,5L563,2L564,0M0,28L0,28L3,31L6,34L9,37L12,39L14,42L17,45M79,0L79,0L82,2L84,4L87,6L89,8L92,10L94,12L97,14L100,16L102,17L105,19L108,21L110,22L113,24L116,26L118,27L121,29L124,31L127,32L129,34L132,35L135,36L138,38L141,39L144,41L147,42L149,43L152,44L155,46L158,47L161,48L164,49L167,50L170,51L173,52L176,53L179,54L182,55L185,56L188,57L191,58L194,59L198,59L201,60L204,61L207,62L210,62L213,63L216,63L219,64L222,65L226,65L229,65L232,66L235,66L238,67L241,67L244,67L248,67L251,68L254,68L257,68L260,68L264,68L267,68L270,68L273,68L276,68L279,68L283,68L286,68L289,68L292,67L295,67L298,67L302,67L305,66L308,66L311,65L314,65L317,65L320,64L324,63L327,63L330,62L333,62L336,61L339,60L342,59L345,59L348,58L351,57L354,56L357,55L361,54L364,53L367,52L370,51L373,50L376,49L378,48L381,47L384,46L387,44L390,43L393,42L396,41L399,39L402,38L405,36L407,35L410,34L413,32L416,31L419,29L421,27L424,26L427,24L430,22L432,21L435,19L438,17L440,16L443,14L445,12L448,10L450,8L453,6L456,4L458,2L460,0L461,0M194,0L196,1L199,1L201,2L204,3L206,4L209,4L211,5L214,5L216,6L219,7L221,7L224,8L226,8L229,9L231,9L234,9L236,10L239,10L242,10L244,11L247,11L249,11L252,11L254,12L257,12L260,12L262,12L265,12L267,12L270,12L272,12L275,12L278,12L280,12L283,12L285,12L288,11L290,11L293,11L296,11L298,10L301,10L303,10L306,9L308,9L311,9L314,8L316,8L319,7L321,7L324,6L326,5L329,5L331,4L334,4L336,3L339,2L341,1L344,1L346,0"/>
+        <path class="land" d="M64,0l1,4l2,12l-3,3l1,3l2-5l7,7l1,9l-4,1l-5-3l-5,5l-5-1l0-4l-2-5l1-3l-2-3l-3-2l0-3l-2-3l-1,3l-4,1l-5,0l-3-4l-1,5l-3,6l0,3l-2,3l-6-6l-11-3l-3-2l-8,0l-1-18zM509,520l6-5l2-3l5-1l4,0l4,0l4,1l3,1l4-1l4-7l3-2l0-3l-1-6l3-5l5-2l6-4l4-5l2-3l3-5l5,0l0,3l-4,5l4,2l1,3l-1,6l5,4l3-2l0-6l-4-1l-2-5l8-7l-3-3l2-3l5,4l5-3l6,2l0,51l-70,0l-3-4l-5-1l-3,2l-1,3l-9,0zM467,520l-3-2l-1-4l-5-2l-6-3l-5-2l3-2l-5-2l-5,3l-3,0l-3-1l-5,1l-6-2l-5,1l-4-1l-5-2l-10-7l-4-1l-7-1l-4,1l-6,4l-4,1l-5-1l-6-1l-8-3l-6,0l-9-3l-7-3l-6-2l-8-2l-3-3l-9-4l-4-5l-2-4l3-1l1-4l-1-3l-2-3l-1-3l-3-4l-6-8l-7-6l-4-5l-6-3l0-7l-4-2l-4-4l-1-6l-4-1l-4-4l-3-4l0-3l-4-6l-2-6l0-3l-4-4l-6-2l-1,3l1,4l0,6l2,4l5,6l3,5l2,6l4,5l4,4l2,7l2,4l2,4l0,4l4,0l2,4l3,4l-3,4l-3-5l-5-5l-5-4l-3-2l0-6l-1-4l-3-3l-5-3l-3-2l-4-2l-3-5l3,0l3-3l0-3l-5-6l-4-3l-2-5l-2-6l-2-6l-2-8l-1-4l-4-5l-3-2l-4-3l-7-4l-2-6l-5-9l-3-12l-2-5l-3-8l0-7l-3-5l3-6l1-8l-1-6l3-8l2-7l2-8l0-11l0-7l-1-4l8,2l1,8l2-9l-1-7l-9-9l-3-4l-7-5l-2-8l2-5l-5-5l0-6l-4-7l1-4l-1-4l-4-3l1-8l-4-7l0-8l-4-2l-6-2l-4-3l-6-11l-3-2l-5-5l-6-1l-6-7l-3-4l-4-1l-2,6l-7-1l-4,1l-5,0l2-5l5-6l4,0l0-3l-6,2l-5,4l-7,2l0,5l-6,4l-5,1l-5,0l-10,3l-3,3l-6,0l-3-2l-4,0l-6,0l-4,1l-8-3l7-2l4,0l7-1l5,2l3-2l8-1l6-2l3-5l4-3l-5,0l-4-1l0-5l-3,2l1-4l-5,1l0-6l1-6l-5-1l-1-5l-1-3l3-4l-1-4l4-3l5-2l3-3l3,2l6,0l5,2l2-4l2-3l-6-2l-3-2l-5-2l-3-4l0-3l-1-6l6,0l8,1l3,2l-3,2l7,4l0-5l-3-5l0-4l-1-4l-2-5l3-2l5,3l5,0l3-3l4-1l3,1l7,1l8,1l4,3l0,4l7,2l3,4l3,1l5,5l5,2l7,3l4,3l3,2l5,4l4,4l3,2l3-2l5-1l4,2l5-2l6-1l1,4l3-1l1-3l6,8l5-4l0,5l4-1l5-1l5,4l7,3l5,2l3-1l4,4l-5,3l6,2l9-1l3-1l4,4l3-3l-3-3l2-3l4,0l5,1l4,3l3,0l6,2l5-1l5-1l-1-4l3-2l6,2l0,7l2-6l3-8l-4-3l-4-2l-1-8l3-5l4,1l3,2l6,6l-2,4l6,0l1,7l3-6l5,3l0,6l5,4l2-6l1-7l-2-7l4-1l5,0l5,2l2,3l-2,5l4,2l0,4l-5,7l-4,2l-4-1l0,4l-2,7l0,3l-3,6l-5,1l-2,4l1,5l-4,2l-4,7l-2,9l-1,7l2,9l6,0l3,7l3,6l5-3l9,2l4,2l4,3l6,1l5,2l8-1l4-1l2,7l3,7l6,8l9,6l3-4l-1-9l-6-11l-4-4l5-5l3-7l0-7l-2-5l-5-5l-7-4l2-10l-4-6l-5-11l8-3l4,0l2-3l5,1l6,2l8,0l3,6l5,9l4-1l5,3l3-6l0-10l1-4l6,5l9,6l9,6l1,6l7,1l6,2l7-2l4,1l5,5l3-1l4,2l5,7l-1,5l-2,4l-5,6l-1,9l-7,6l-10,3l-6,3l-4,3l-1,7l-4,6l-2,13l-2,10l3-3l3-14l6-10l6-4l6,1l-1,7l5,8l4,4l8,1l7-5l0-11l3,5l5,1l-3,8l-8,10l-3,6l-2,8l-4,1l-4-6l5-11l-7,4l-5,4l-1,8l-4,5l-4,5l-1,5l0,3l2,4l4,3l0-3l3,3l-3,3l-3,1l-3,3l-5,3l-3,4l7-5l-4,6l-4,2l2,7l-1,8l-3-2l0,3l4,3l-1,4l-1,8l-1-7l-4-1l-3-7l1,4l3,5l-5,0l5,1l3,7l4,3l3,7l-1,7l-5,5l-3,6l-4,5l0,3l-5,7l-2,5l-2,6l1,6l3,5l4,6l5,5l1,3l6,8l1,5l1,3l0,6l-6,1l-2-3l-3-1l-5-5l-5-5l-2-3l0-6l-3-4l-7-5l-3,0l-5,5l-6-3l-4-1l-7,3l-6,0l-5,2l0,4l0,3l1,3l-3-1l-7,3l-5-3l-6,2l-5-1l-4,1l-5,3l-5,7l-6,4l-3,4l-1,4l0,6l1,4l0,10l0,6l1,10l-1,4l2,5l3,3l2,6l6,5l2,4l4,4l8,1l4,2l6-3l5-2l6-2l4-2l4-4l1-5l-1-7l1-3l4-3l7-3l7-1l4-2l3,5l-3,6l-1,5l2,4l-1,7l-4-1l3,3l-1,3l1,4l1,5l-3,3l-1,3l3,0l3-1l4-2l6,0l3-1l3-2l3-1l4-1l5-1l4,1l5,1l3,2l-1,3l1,5l0,3l1,4l2,5l-1,4l0,4l2,3l4,3l3,2l5,2l-27,0zM366,110l2-4l5-2l-3,7zM359,36l-5-2l1-3l7-2l6,2l-3,2l-3,1l-3,2zM380,109l1-3l3,1l0,4l-4-2zM316,33l-1,3l-4,0l-4-1l1-3l4-2l3,2zM305,15l3,1l-4,4l-4-3l3-2zM332,33l-4,1l-8-1l-2-3l-4-4l-6,0l-3-1l6-3l4,1l5-1l3,2l3,2l6,1l4-1l4-2l5-2l5-1l3,1l0,4l-4,2l-3,1l-8,3zM266,20l4,1l-6,3l-4-2l3-1zM267,17l4,1l-3,1l-5,0l3-2zM512,142l1,6l1,7l1-4l4,0l0,4l5-1l0-3l6,0l2,6l2-4l3,4l4,3l3,7l-6,3l-2-7l-3,9l-3,2l1-5l-5,0l-4,4l-9,5l-1-6l-3-1l1-7l-2-14l0-5l1-5zM361,90l5,2l4,1l2,3l5,0l-2,4l-6,0l-3-3l-2,5l-4,5l-3-4l-4,2l2-5l-1-5l-1-7l3,0l1,3zM362,38l2-4l7,1l5,1l2,3l5-4l4,3l8-1l4,1l5,5l-4,5l9,1l6-1l7,4l5-3l1,5l-1,11l-5-1l-8-4l-4,3l2,4l5,2l6,1l7,7l2,5l-5,1l-11-2l7,4l6,2l-9,4l-9-1l-6-1l0-3l-6-1l-6-2l-9,7l-3-1l0-6l6-3l7-3l-3-2l0-4l2-8l-2-3l-3-2l-5-1l-7,0l-4-5l-3,1l-3-2l-1,3l-5,2l-11,2l-7,0l-6,0l-3-2l3-3l-4,1l-3-7l1-5l3-4l7-3l-1,4l3,4l1-6l7-4l6,4l1,4zM315,38l6,0l5,0l-3,6l-3,2l-3,5l-3,0l-3-5l0-3l1-3zM234,28l5-3l6-3l4,1l4-1l0,4l-3,2l-8,2l-4,0zM169,179l5,0l-4,9l3,7l-4-5l-1-4l-1-3l0-4zM282,15l5,0l7,1l4,4l-5,0l-4-1l-6,0zM203,232l-10-4l-1-4l-4-3l0-3l-5-2l-1-5l6,1l7,3l1,4l2,4l4,4zM237,38l4,2l7,1l3,2l3,3l-4,1l-8,4l-4,4l-9,4l-1-3l-6-4l1-3l3-4l3-3l-2-4zM276,32l5-1l1,3l-2,3l-9,1l-8,2l-4,0l6-4l-13,0l-4-1l4-5l3-2l8,3l5,3l4,0l-4-5l3-2l3,1zM280,48l4,3l2,6l1,4l5,3l6,3l0,3l-5,1l2,5l-6-1l-6-1l-4,0l-6,3l-8,1l-6,0l-2-3l-4-2l-3,0l-3-5l7-2l4,1l4-1l-6-2l-6,0l-5,0l-1-3l7-2l-5,0l-5-2l3-5l11-5l3,1l-2,3l7-2l4,3l3-3l3,2l2,6l0-9zM298,49l-3-3l3-4l4,1l5-1l-2,5l5,2l0,5l-4,4l-3-1l-3-2l-8-4zM280,45l4,0l0,5l-5-4zM301,26l3,2l0,3l-1,4l-4,1l-3-1l-1-3l-4,1l-1-4l3,0l4-2l4-1zM305,7l5-2l4-2l4,1l4,0l4,0l3,2l3,1l-3,2l-4,5l-4,1l-6,0l-3-1l2-3l-5,1l-3-1zM355,0l5,2l-6,5l-3,5l5-1l-6,7l-7,1l-8,3l-4,0l-5,1l-1-3l5-2l-2-3l9,0l-5-3l-4,1l2-3l4-2l-4-2l5-4l3,0l17-2zM339,0l-4,1l-8,2l-5,0l-6-2l23-1zM384,65l-1,3l-4,1l-1-3l-1-4l3-2l3,1l1,3zM314,69l1,5l-5-2l-3,1l-4-2l2-3l2-3l4,1zM481,174l8-3l6,1l-8,3zM494,193l4,3l4-1l4-2l-1,4l-9,2zM61,75l2,3l-4,2l-1-3l-1-3zM98,119l2,4l-5,2l-5,1l-1-3l1-3l5-1zM60,42l1,3l4,4l2,3l-4,0l-1-3l-3-3zM553,430l-5,1l-3,2l-5,1l-3,2l-4,0l-1-3l7-2l6-1l2-3l-5-2l-6-2l5-4l7-1l5-4l5,0l4,1l4-2l4,1l5,1l-2,4l-4,0l-3,2l-3,3l-4,0l-2,8l-3,0zM479,383l3-1l4-2l-6,6zM486,379l6,1l1,6l-3-4l-4-2zM488,394l7,5l2,4l-5-3l-3-1zM501,0l-2,4l-2,5l-2,4l0,6l4,4l2,5l-1,8l5,4l3,6l4,7l-4,4l-9-1l-6,4l-5-1l-7-4l-11-4l-4-3l-4-6l-8-3l-2-5l-3,0l-2-9l2-5l0-3l-3-5l-2,4l-2,4l-5,1l-3-4l0-4l8-4l-7,0l-3,0l-5,2l-1-6l-7-4l82-1zM393,0l-5,3l-6,3l-4,0l-6-1l6-4l15-1zM377,0l-5,2l-6,0l11-2zM589,409l4-1l1,4l-6,2l-3,2l-2-4zM510,443l5-1l5,0l-3,4l-6,2l-5-1l3-4zM466,418l6-1l5-2l8,1l3,2l6-3l3,1l8,2l5,2l3-1l4,0l6,1l6,1l-4,4l-5,3l-5,1l-10,4l4-6l-4-1l-5,1l-3-1l-3-4l-4,2l-7,0l-12,1l-3-1l2-3l-7,2l-3,6l-3,0l-1,3l-3,1l-3,0l3-3l1-3l2-3l3-2l5-2z" style="stroke-width:1.4"/>
+        <path class="bord" d="M180,175l3-4l1-5l-6-6l-2-10l-1-7l-2-4l-2-4l-1-4l-5,1l-5,3l-2-6l-1-4l-3-3l-4-2l14-41l9-25M487,215l-5-3l-5-10l-3-1l-5,1l-1,7l2,7l-1,4l-3,3l1,3l-9,3l-8,3l-1,3l-3,7l-1,5l-5,1l-5,2l0,4l1,3l-5,6l-5,3l-5,6l-4,0l0-5l1-6l0-5l-3-6l-4-7l-6-3l-3-3l-3,0l-3-4l-4-1l-5-2l-5-2l-6-2l-3,3l-8,0l-4,2l-5-2l-6,0l-3,0l-3-6l-2,4l-10,1l-16,2l-17,2l-15,0l-14,1l-15-1l-15,0l-5-1l-14-1l-14-2M359,419l-3,1l-5-1l-6-2l-2-4l-2-5l-5-4l-2-5l-4-5l-5-3l-6,1l-3,6l-6-2l-3-2l-2-4l-3-5l-4-3l-3-2l-3-3l-11,0l0,3l-5,0l-13,1l-14-7l-10-4l-7-1l-7,0M548,418l2,4l1,3l1,3M432,466l-2,5l-3,0l-6,3l-7,1l0,4l-3,1l3,2l4,1l2,5l-9,2l-3,7l1,3M539,520l-2-6M575,473l-5,3l0,5l-2,3l-1,3l1,6l-1,5l5-2l2,3l4,3l0,3l3,1l3,2l10-5l5-1M466,516l7-1l4-1l4,1M450,505l3-3l0-3l3-1l1-3l3,1l4-5l1-4l4,0l3-1l3-4l3,0M445,503l0-3l-3-1l-3,2l-3-1l-4-2l0-3l3-5l3-4M427,505l2-4l3-3M427,472l2,6l1,9" style="stroke-width:2"/>
+        <rect x="30" y="4" width="165" height="135" fill="none" stroke="var(--flag)" stroke-width="4" rx="4"/>
+        <g id="napins"></g>
+      </svg>
+      <div class="detail" id="det" aria-live="polite"></div>
+    </div>
+    </div>
+    <div>
+      <p class="subh">Alaska field sites</p>
+      <ul class="sites" id="akl"></ul>
+      <p class="subh">Labs, campuses and other fieldwork</p>
+      <ul class="sites" id="nal"></ul>
+    </div>
+  </div>
+</div></section>
+<div class="strata" aria-hidden="true"></div>
+
+<style>
+.pubs{list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:900px}
+.pubs li{padding:14px 0 14px 18px;border-left:4px solid var(--glac2)}
+.pubs li.lead{border-color:var(--glac)}
+.pubs .y{font:600 15px "Source Sans 3";color:var(--glac)}
+.pubs i{font-style:italic}
+</style>
+<section class="band" id="papers"><div class="wrap">
+  <h2>Publications &amp; presentations</h2>
+  <h3>Papers and data</h3>
+  <ul class="pubs">
+    <li class="lead"><span class="y">2026 · Quaternary Science Reviews</span><br><b>Allen, H.T.</b>, Kaufman, D.S., McKay, N.P., Schiefer, E., Larocca, L.J., Jensen, B.J.L., Bolton, M.S.M., North, K.R., Praet, N., Van Daele, M., De Batist, M., Żarczyński, M. Holocene glacier fluctuations at Eklutna Lake, Chugach Mountains, south-central Alaska. <i>Quaternary Science Reviews</i>, 390, 110107. <a href="https://doi.org/10.1016/j.quascirev.2026.110107">doi:10.1016/j.quascirev.2026.110107</a></li>
+    <li class="lead"><span class="y">In preparation · Geophysical Research Letters</span><br><b>Allen, H.T.</b>, Kaufman, D.S., Witter, R.C., Singleton, D.M., McKay, N.P., Schiefer, E., Larocca, L.J., Erb, M.P. Late Holocene glacier reconstruction at Allison Lake, Alaska, reveals a major Northeast Pacific climate shift around 1500 years ago.</li>
+    <li class="lead"><span class="y">In preparation · Communications Earth &amp; Environment</span><br><b>Allen, H.T.</b>, Kaufman, D.S., McKay, N.P., Schiefer, E., Larocca, L.J. Linking proglacial lake sediments to glacier change across Alaska.</li>
+    <li><span class="y">In review · Climate of the Past</span><br>McKay, N.P., Edge, D., Erb, M., Emile-Geay, J., Khider, D., Gondhalekar, T., Zhu, F., Bagwell, T., Viens, F., <b>Allen, H.T.</b>, Dhar, A., Pilaar Birch, S.E., Wendt, A.F. Presto: open, interactive and reproducible paleoclimate reconstructions. Submitted to <i>Climate of the Past</i>, 20 November 2026.</li>
+    <li><span class="y">2026 · Arctic Data Center</span><br>Kaufman, D.S., Miller, G., Pendleton, S., <b>Allen, H.T.</b>, Benson, C., Routson, C., de Saillan, N. Radiocarbon ages of remnant vegetation from margins of retreating glaciers, Brooks Range, Alaska, 2023–2025. <a href="https://doi.org/10.18739/A27S7HV5R">doi:10.18739/A27S7HV5R</a></li>
+    <li><span class="y">2023 · MS thesis, University of Massachusetts Amherst</span><br><b>Allen, H.T.</b> Initial paleoenvironmental evidence from the outer Yukon-Kuskokwim Delta, Alaska.</li>
+  </ul>
+  <h3 style="margin-top:34px">Conference presentations</h3>
+  <ul class="pubs">
+    <li class="lead"><span class="y">AGU Annual Meeting · Dec 7–11, 2026 · San Francisco</span><br><b>Allen, H.T.</b>, Kaufman, D.S., Witter, R.C., Singleton, D.M., McKay, N.P., Schiefer, E., Larocca, L.J., Erb, M.P. Late Holocene glacier reconstruction at Allison Lake, Alaska, reveals a major Northeast Pacific climate shift around 1500 years ago.</li>
+    <li class="lead"><span class="y">53rd International Arctic Workshop · March 2026 · Buffalo, NY</span><br><b>Allen, H.T.</b> et al. Holocene glacier fluctuations at Eklutna Lake, Chugach Mountains, south-central Alaska.</li>
+    <li><span class="y">53rd International Arctic Workshop · March 2026 · Buffalo, NY</span><br>Heng, P., Castañeda, I.S., Brigham-Grette, J., <b>Allen, H.T.</b>, Rogerson, J., Weston, B., Lewis, T., David, K. Temperature and hydroclimate reconstructions of Alaska's Yukon-Kuskokwim Delta region during MIS 3 and 4.</li>
+    <li><span class="y">Seismological Society of America · April 2026 · Pasadena, CA</span><br>Singleton, D., Witter, R., Kaufman, D., <b>Allen, H.T.</b>, Brothers, D., Jensen, B. Evidence of seismic, climatic, and volcanic events in the sedimentary record at Chelatna Lake, Alaska over the past 11,000 yrs. <a href="https://seismosoc.secure-platform.com/a/gallery/rounds/47/details/14326">Abstract</a></li>
+    <li><span class="y">Seismological Society of America · April 2026 · Pasadena, CA</span><br>Witter, R., Singleton, D., Haeussler, P., Kaufman, D., <b>Allen, H.T.</b>, Derosier, B., Brothers, D. Shaking evidence near the epicenter of the 1964 Great Alaska Earthquake at Allison Lake, Alaska USA. <a href="https://seismosoc.secure-platform.com/a/gallery/rounds/47/details/13963">Abstract</a></li>
+  </ul>
+</div></section>
+<div class="strata" aria-hidden="true"></div>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
+.course{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.course li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.course b{display:block}.course span{color:var(--mute);font-size:15px}
+.outpics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.outpics img{aspect-ratio:4/3;object-fit:cover;border-radius:6px;width:100%}
+.awards{columns:2 260px;padding-left:18px}
+</style>
+<section class="band" id="teaching"><div class="wrap two">
+  <div>
+    <h2>Teaching</h2>
+    <p>Eight semesters as a teaching assistant, from lab sections to lecture courses of 300 students, including curriculum design, all-day field trips and bringing generative AI into the classroom.</p>
+    <ul class="course">
+      <li><b>Physical &amp; Chemical Processes in the Atmosphere and Hydrosphere (360)</b><span>Northern Arizona University · two semesters · developed curriculum, led field trips, lectured</span></li>
+      <li><b>Geologic Disasters Lab (112)</b><span>Northern Arizona University · two semesters · three lab sections per semester</span></li>
+      <li><b>Geology 101/105H Lab</b><span>UMass Amherst · regular and honours sections</span></li>
+      <li><b>Oceanography (103)</b><span>UMass Amherst · two semesters · online and in-person, 300 students</span></li>
+      <li><b>Global Environmental Change (110)</b><span>UMass Amherst · 180 students, split with Oceanography for 480 in total</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Outreach</h2>
+    <p>During the 2022 field season on the Yukon-Kuskokwim Delta, Hunter met with community leaders, officials, businesses and teachers in Kongiganak and Mekoryuk, and taught in middle- and high-school classrooms, bringing sediment cores, maps and the questions the research was asking about permafrost, flooding and coastal change.</p>
+    <div class="outpics">
+      <img src="img/dsc03219.jpg" alt="Classroom visit with sediment cores" loading="lazy">
+      <img src="img/img_7191.jpg" alt="Demonstrating a sediment core to students" loading="lazy">
+    </div>
+    <h3>Honours, awards and grants</h3>
+    <ul class="awards">
+      <li>Geological Society of America Graduate Student Grant</li>
+      <li>University of Southern California PRESTO Workshop Travel Award</li>
+      <li>Continental Scientific Drilling Facility Visiting Graduate Student Program</li>
+      <li>Ronald C. Blakey Scholarship Fund for Graduate Research (2023, 2025)</li>
+      <li>Joseph Hartshorn Graduate Scholarship in Quaternary Geology</li>
+      <li>Graduate Student Representative, UMass Geosciences</li>
+      <li>Nevada IDeA Network of Biomedical Research Excellence student research grant</li>
+      <li>Sierra Nevada University, summa cum laude</li>
+    </ul>
+  </div>
+</div></section>
+<div class="strata" aria-hidden="true"></div>
+
+<style>
+.gal{position:relative}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
+.strip figure{flex:0 0 min(86%,720px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;height:min(60vh,480px);object-fit:cover;border-radius:6px;background:var(--glac2)}
+.strip figcaption{font-size:15px;color:var(--mute);padding-top:6px}
+.gbtn{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+.gbtn button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.gbtn button:focus-visible{outline:3px solid var(--glac)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band" id="photos"><div class="wrap gal">
+  <div class="ghead"><h2>From the field</h2><div class="gbtn"><button id="gp" aria-label="Previous photo">&#8592;</button><button id="gn" aria-label="Next photo">&#8594;</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery, use arrow keys to move"></div>
+</div></section>
+
+<style>
+.foot{background:var(--slate);color:#e4eeed;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.foot a{color:#8fe0d9}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.foot h2{color:#fff}.foot p{margin:.3em 0}
+.foot .small{color:#a9c1c2}
+.cvbtn{display:inline-block;margin-top:8px;padding:10px 18px;border-radius:99px;background:#8fe0d9;color:#0d2a2e!important;font-weight:600;text-decoration:none}
+</style>
+<footer class="foot" id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>Email: <a href="mailto:hta42@nau.edu">hta42@nau.edu</a></p><p>ORCID: <a href="https://orcid.org/0000-0002-5719-4470">0000-0002-5719-4470</a></p><p><a class="cvbtn" href="Hunter_Allen_CV.pdf" target="_blank" rel="noopener">View my CV (PDF)</a></p></div>
+  <div><h3>School of Earth and Sustainability</h3><p>Northern Arizona University<br>Flagstaff, Arizona</p></div>
+</div></footer>
+
+<script>
+{
+const AK=[
+ {n:1,id:'eklutna',name:'Eklutna Lake',x:[513,349],o:[-16,-26],lab:'r',img:'carbonate_fen_eklutna_l.jpg',alt:'Carbonate fen near Eklutna Lake',k:'PhD · Chapter 1',d:'Chugach Mountains, south-central Alaska. 11.15 m of lake sediment spanning 9.6 thousand years; published in Quaternary Science Reviews (2026).'},
+ {n:2,id:'allison',name:'Allison Lake',x:[555,356],o:[24,-6],lab:'r',k:'PhD · Chapter 2',d:'Near Valdez in the Chugach Mountains. Late Holocene glacier record and evidence of shaking from the 1964 Great Alaska Earthquake, with the USGS.'},
+ {n:3,id:'chelatna',name:'Chelatna Lake',x:[477,315],o:[-20,-14],lab:'l',k:'USGS collaboration',d:'South side of the Alaska Range. Seismic, climatic and volcanic events in an 11,000-year lake record (Seismological Society of America, 2026).'},
+ {n:4,id:'portage',name:'Portage Lake',x:[517,368],o:[-12,26],lab:'b',img:'monica_hunter_prep_ing_corer_portage_l.jpg',alt:'Preparing a sediment corer at Portage Lake',k:'PhD fieldwork',d:'Kenai Peninsula. Coring a proglacial lake for the Alaska-wide study of rock flour and glacier extent.'},
+ {n:5,id:'kong',name:'Kongiganak',x:[296,381],lab:'b',img:'dsc02896.jpg',alt:'Hunter with kids on the Yukon-Kuskokwim Delta',k:'MS thesis',d:'Yukon-Kuskokwim Delta. Loess exposures recording a Marine Isotope Stage 3 loess plateau, plus school visits and community meetings.'},
+ {n:6,id:'mek',name:'Mekoryuk, Nunivak Island',x:[248,358],lab:'l',img:'img_7268.jpg',alt:'Tundra-covered coastal dunes on Nunivak Island',k:'MS thesis',d:'Bering Sea. First late Holocene lake core from the island (MK07), with charcoal, and the Ooklik and Mekoryuk dune chronologies.'},
+ {n:7,id:'brooks',name:'Brooks Range',x:[493,142],lab:'r',k:'INSTAAR, CU Boulder · 2023',d:'Research contractor sampling remnant vegetation at the margins of retreating glaciers; part of a published Arctic Data Center dataset.'}
+];
+const NA=[
+ {n:'A',id:'nau',name:'Northern Arizona University',x:[260,348],k:'PhD · 2023–present',d:'Flagstaff, Arizona. Dissertation research, lab work and four semesters of teaching in the School of Earth and Sustainability.'},
+ {n:'B',id:'umass',name:'UMass Amherst',x:[470,248],k:'MS · 2021–2023',d:'Amherst, Massachusetts. Master’s research on the Yukon-Kuskokwim Delta and four semesters of teaching in Geosciences.'},
+ {n:'C',id:'tahoe',name:'Lake Tahoe',x:[212,313],k:'BS · 2017–2021',d:'Sierra Nevada University undergraduate research, a UNR Global Water Center limnology internship on crayfish in Lake Tahoe, and the Nevada Bureau of Safe Drinking Water.'},
+ {n:'D',id:'usu',name:'Utah State University',x:[260,293],k:'Luminescence lab',d:'Logan, Utah. Optically stimulated luminescence analysis for the master’s thesis.'},
+ {n:'E',id:'ua',name:'University of Alberta',x:[254,194],k:'Tephra collaboration',d:'Edmonton, Alberta. Tephrochronology with Dr. Britta Jensen’s group, used to date the Eklutna Lake record.'},
+ {n:'F',id:'gt',name:'Guatemala',x:[422,499],k:'Field course · 2019',d:'Two-week water and environment field course with SUNY Oneonta.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ak=document.getElementById('akpins'),na=document.getElementById('napins'),det=document.getElementById('det');
+const C=s=>[s.x[0]+(s.o?s.o[0]:0),s.x[1]+(s.o?s.o[1]:0)];
+const pin=(s,r)=>{const c=C(s);return (s.o?`<line x1="${s.x[0]}" y1="${s.x[1]}" x2="${c[0]}" y2="${c[1]}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${s.x[0]}" cy="${s.x[1]}" r="3" fill="var(--ink)"/>`:'')+`<g class="pin" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${c[0]}" cy="${c[1]}" r="${r}"/><text x="${c[0]}" y="${c[1]}" style="font-size:${r*1.15}px">${s.n}</text></g>`};
+const lblpos={r:[22,5,'start'],l:[-22,5,'end'],b:[0,34,'middle']};
+ak.innerHTML=AK.map(s=>{const p=lblpos[s.lab];const c=C(s);return `<text class="lbl" x="${c[0]+p[0]}" y="${c[1]+p[1]}" text-anchor="${p[2]}">${esc(s.name.split(',')[0])}</text>`}).join('')+AK.slice().sort((a,b)=>C(a)[1]-C(b)[1]).map(s=>pin(s,16)).join('');
+na.innerHTML=NA.map(s=>pin(s,16)).join('');
+const li=(s,o)=>`<li><button type="button" data-id="${s.id}" aria-pressed="false"><span class="n${o?' o':''}">${s.n}</span><span>${esc(s.name)}</span></button></li>`;
+document.getElementById('akl').innerHTML=AK.map(s=>li(s)).join('');
+document.getElementById('nal').innerHTML=NA.map(s=>li(s,1)).join('');
+na.querySelectorAll('circle').forEach(c=>c.style.fill='var(--glac)');
+const all=[...AK,...NA];
+function pick(id){
+  const s=all.find(v=>v.id===id);if(!s)return;
+  document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.id===id));
+  document.querySelectorAll('.sites button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  det.innerHTML=(s.img?`<img src="img/${s.img}" alt="${esc(s.alt)}">`:'')+`<div class="b"><p class="small" style="margin:0;color:var(--glac);font-weight:600">${esc(s.k)}</p><h3>${esc(s.name)}</h3><p style="margin:0">${esc(s.d)}</p></div>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('.pin,.sites button');if(t)pick(t.dataset.id)});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.id)}});
+pick('eklutna');
+
+const sl=[...document.querySelectorAll('#slides img')];let si=0;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{sl[si].classList.remove('on');si=(si+1)%sl.length;sl[si].loading='eager';sl[si].classList.add('on')},6000);
+const PH=[
+ ['dsc06158.jpg','Rainbow over a glacier-fed lake'],['dsc04787.jpg','The coring raft on a proglacial lake'],['monica_hunter_prep_ing_corer_portage_l.jpg','Prepping the corer at Portage Lake'],['dsc04135.jpg','Crossing glacier ice to reach a site'],['dsc05190.jpg','Rock flour turns glacial lakes turquoise'],['hunter_w__schmidt_hammer.jpg','Schmidt hammer testing on bedrock'],['dsc04054.jpg','A cold river crossing'],['dsc05098.jpg','A glacier terminus feeding its lake'],['carbonate_fen_eklutna_l.jpg','Carbonate fen near Eklutna Lake'],['eklutna_r_canyon_exposure.jpg','Eklutna River canyon exposure'],['dsc04236.jpg','Drilling rock on a ridge'],['dsc05136.jpg','Describing a soil pit'],['dsc06068.jpg','Glacial lake below the peaks'],['dsc06191.jpg','Rock hammer in hand'],['img_2695.jpg','Field team on the ridge'],['img_2704.jpg','Field team on the ridge'],['dsc05267.jpg','A lake still under ice'],['dsc06018.jpg','Milky blue meltwater'],['dsc03330.jpg','Tundra and a crater lake, Nunivak Island'],['dsc03343.jpg','Village harbour on the Yukon-Kuskokwim Delta'],['dsc03244.jpg','Sharing cores in the classroom'],['dsc03239.jpg','Classroom visit'],['img_7197.jpg','Sampling a coastal dune bluff'],['dsc06225.jpg','Glacial lake from above'],['dsc06340.jpg','Late-lingering snow on alpine slopes'],['dsc04249.jpg','On the glacier']
+];
+const strip=document.getElementById('strip');
+strip.innerHTML=PH.map((p,i)=>`<figure><img src="img/${p[0]}" alt="${esc(p[1])}" loading="${i<2?'eager':'lazy'}"></figure>`).join('');
+const figs=()=>[...strip.children];
+function cur(){const l=strip.scrollLeft;let best=0,d=1e9;figs().forEach((f,i)=>{const dd=Math.abs(f.offsetLeft-strip.offsetLeft-l);if(dd<d){d=dd;best=i}});return best}
+function go(k){const f=figs(),i=Math.max(0,Math.min(f.length-1,cur()+k));strip.scrollTo({left:f[i].offsetLeft-strip.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+document.getElementById('gp').addEventListener('click',()=>go(-1));
+document.getElementById('gn').addEventListener('click',()=>go(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+}
+</script>
+</body>
+</html>
