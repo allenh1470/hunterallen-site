@@ -90,6 +90,7 @@ a{color:var(--glac)}img{max-width:100%;display:block}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px;margin-top:28px}
 .res article{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .res article img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.res article img.fit{object-fit:contain;background:#1b4a5a}
 .res .b{padding:18px 20px 22px}
 .res .k{font-size:14px;color:var(--glac);font-weight:600;margin:0 0 4px}
 .res p{margin:.4em 0}
@@ -106,7 +107,7 @@ a{color:var(--glac)}img{max-width:100%;display:block}
       <p class="k">Chapter 2 · in preparation</p><h3>Allison Lake and a Northeast Pacific climate shift</h3>
       <p>A late Holocene glacier reconstruction from Allison Lake, near Valdez, that points to a major Northeast Pacific climate shift around 1,500 years ago. The same cores also record shaking near the epicentre of the 1964 Great Alaska Earthquake, studied with USGS collaborators.</p>
       <p class="small">Target journal: Geophysical Research Letters</p></div></article>
-    <article><img src="dsc06246.jpg" alt="Turquoise glacier-fed lake below mountains" loading="lazy"><div class="b">
+    <article><img class="fit" src="ch3_map.jpg" alt="Map of the proglacial lakes studied across Alaska, with insets of the Kenai Peninsula and Ptarmigan Lake catchment" loading="lazy"><div class="b">
       <p class="k">Chapter 3 · in preparation</p><h3>Linking lake sediments to glacier change across Alaska</h3>
       <p>Surface sediments from proglacial lakes across Alaska, compared with modelled glacier coverage of each catchment, test how directly rock-flour proxies track the size of the ice upstream, which is key to reading older records with confidence.</p>
       <p class="small">Target journal: Communications Earth &amp; Environment</p></div></article>
@@ -140,6 +141,9 @@ a{color:var(--glac)}img{max-width:100%;display:block}
 .sites .n.o{background:var(--glac)}
 .detail{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px}
 .detail img{width:100%;aspect-ratio:16/10;object-fit:cover}.detail .b{padding:14px 16px}.detail h3{margin-bottom:.2em}
+.dot{fill:var(--glac);stroke:#fff;stroke-width:2.5;cursor:pointer}.dot.on{fill:var(--slate);stroke:var(--glac);stroke-width:4}.dot:focus{outline:none}.dot:focus-visible{stroke:var(--flag);stroke-width:4}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.chips button{font:inherit;font-size:15px;min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.chips button:hover{background:var(--glac2)}.chips button[aria-pressed=true]{border-color:var(--glac);background:var(--glac2)}
+.dotkey{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--glac);border:2px solid #fff;margin-right:6px;vertical-align:-1px}
 .subh{font:600 18px "Barlow Condensed",sans-serif;margin:18px 0 6px;color:var(--mute)}
 @media(max-width:860px){.mapgrid{grid-template-columns:1fr}}
 @media(max-width:560px){.below{grid-template-columns:1fr}.lbl.sea{display:none}}
@@ -155,7 +159,7 @@ a{color:var(--glac)}img{max-width:100%;display:block}
         <text class="lbl sea" x="560" y="560" fill-opacity=".6">Gulf of Alaska</text>
         <text class="lbl sea" x="110" y="470">Bering Sea</text>
         <text class="lbl sea" x="720" y="230">Yukon</text>
-        <text class="lbl sea" x="492" y="368" text-anchor="end" style="font-size:14px;font-style:italic">Anchorage</text><circle cx="500" cy="354" r="4" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <circle cx="500" cy="354" r="4" fill="none" stroke="var(--ink)" stroke-width="2"/>
         <g id="akpins"></g>
       </svg>
     </div>
@@ -173,6 +177,8 @@ a{color:var(--glac)}img{max-width:100%;display:block}
     <div>
       <p class="subh">Alaska field sites</p>
       <ul class="sites" id="akl"></ul>
+      <p class="subh"><span class="dotkey"></span>Chapter 3 lakes</p>
+      <ul class="chips" id="c3l"></ul>
       <p class="subh">Labs, campuses and other fieldwork</p>
       <ul class="sites" id="nal"></ul>
     </div>
@@ -285,13 +291,13 @@ a{color:var(--glac)}img{max-width:100%;display:block}
 {
 const AK=[
  {n:1,id:'eklutna',name:'Eklutna Lake',x:[513,349],o:[-16,-26],lab:'r',img:'carbonate_fen_eklutna_l.jpg',alt:'Carbonate fen near Eklutna Lake',k:'PhD · Chapter 1',d:'Chugach Mountains, south-central Alaska. 11.15 m of lake sediment spanning 9.6 thousand years; published in Quaternary Science Reviews (2026).'},
- {n:2,id:'allison',name:'Allison Lake',x:[555,356],o:[24,-6],lab:'r',img:'allison_lake.jpg',alt:'Ice-covered Allison Lake',k:'PhD · Chapter 2',d:'Near Valdez in the Chugach Mountains. Late Holocene glacier record and evidence of shaking from the 1964 Great Alaska Earthquake, with the USGS.'},
+ {n:2,id:'allison',name:'Allison Lake',x:[555,356],o:[18,24],lab:'r',img:'allison_lake.jpg',alt:'Ice-covered Allison Lake',k:'PhD · Chapter 2',d:'Near Valdez in the Chugach Mountains. Late Holocene glacier record and evidence of shaking from the 1964 Great Alaska Earthquake, with the USGS.'},
  {n:3,id:'chelatna',name:'Chelatna Lake',x:[477,315],o:[-20,-14],lab:'l',k:'USGS collaboration',d:'South side of the Alaska Range. Seismic, climatic and volcanic events in an 11,000-year lake record (Seismological Society of America, 2026).'},
- {n:4,id:'portage',name:'Portage Lake',x:[517,368],o:[-12,26],lab:'b',img:'monica_hunter_prep_ing_corer_portage_l.jpg',alt:'Preparing a sediment corer at Portage Lake',k:'PhD fieldwork',d:'Kenai Peninsula. Coring a proglacial lake for the Alaska-wide study of rock flour and glacier extent.'},
- {n:5,id:'kong',name:'Kongiganak',x:[296,381],lab:'b',img:'dsc02896.jpg',alt:'Hunter with kids on the Yukon-Kuskokwim Delta',k:'MS thesis',d:'Yukon-Kuskokwim Delta. Loess exposures recording a Marine Isotope Stage 3 loess plateau, plus school visits and community meetings.'},
- {n:6,id:'mek',name:'Mekoryuk, Nunivak Island',x:[248,358],lab:'l',img:'img_7268.jpg',alt:'Tundra-covered coastal dunes on Nunivak Island',k:'MS thesis',d:'Bering Sea. First late Holocene lake core from the island (MK07), with charcoal, and the Ooklik and Mekoryuk dune chronologies.'},
- {n:7,id:'brooks',name:'Brooks Range',x:[493,142],lab:'r',k:'INSTAAR, CU Boulder · 2023',d:'Research contractor sampling remnant vegetation at the margins of retreating glaciers; part of a published Arctic Data Center dataset.'}
+ {n:4,id:'kong',name:'Kongiganak',x:[296,381],lab:'b',img:'dsc02896.jpg',alt:'Hunter with kids on the Yukon-Kuskokwim Delta',k:'MS thesis',d:'Yukon-Kuskokwim Delta. Loess exposures recording a Marine Isotope Stage 3 loess plateau, plus school visits and community meetings.'},
+ {n:5,id:'mek',name:'Mekoryuk, Nunivak Island',x:[248,358],lab:'l',img:'img_7268.jpg',alt:'Tundra-covered coastal dunes on Nunivak Island',k:'MS thesis',d:'Bering Sea. First late Holocene lake core from the island (MK07), with charcoal, and the Ooklik and Mekoryuk dune chronologies.'},
+ {n:6,id:'brooks',name:'Brooks Range',x:[493,142],lab:'r',k:'INSTAAR, CU Boulder · 2023',d:'Research contractor sampling remnant vegetation at the margins of retreating glaciers; part of a published Arctic Data Center dataset.'}
 ];
+const L3=[["Peters Lake",[547,93]],["Shainin Lake",[477,122]],["Kurupa Lake",[438,127]],["Upper Kurupa Lake",[436,130]],["Hallet Lake",[555,342]],["Greyling Lake",[563,345]],["Turquoise Lake",[438,368]],["Cascade Lake",[356,389]],["Waskey Lake",[354,392]],["Portage Lake",[517,368]],["Summit Lake",[507,373]],["Upper & Lower Trail Lakes",[510,379]],["Ptarmigan Lake",[511,380]],["Cooper Lake",[504,380]],["Bear Lake",[510,387]]].map(([name,x],i)=>({id:'c3-'+i,name,x,dot:1,img:'monica_hunter_prep_ing_corer_portage_l.jpg',alt:'Preparing a sediment corer at Portage Lake',k:'PhD · Chapter 3',d:'One of the proglacial lakes in the Alaska-wide study linking lake sediments to glacier change.'}));
 const NA=[
  {n:'A',id:'nau',name:'Northern Arizona University',x:[260,348],k:'PhD · 2023–present',d:'Flagstaff, Arizona. Dissertation research, lab work and four semesters of teaching in the School of Earth and Sustainability.'},
  {n:'B',id:'umass',name:'UMass Amherst',x:[470,248],k:'MS · 2021–2023',d:'Amherst, Massachusetts. Master’s research on the Yukon-Kuskokwim Delta and four semesters of teaching in Geosciences.'},
@@ -305,20 +311,21 @@ const ak=document.getElementById('akpins'),na=document.getElementById('napins'),
 const C=s=>[s.x[0]+(s.o?s.o[0]:0),s.x[1]+(s.o?s.o[1]:0)];
 const pin=(s,r)=>{const c=C(s);return (s.o?`<line x1="${s.x[0]}" y1="${s.x[1]}" x2="${c[0]}" y2="${c[1]}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${s.x[0]}" cy="${s.x[1]}" r="3" fill="var(--ink)"/>`:'')+`<g class="pin" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${c[0]}" cy="${c[1]}" r="${r}"/><text x="${c[0]}" y="${c[1]}" style="font-size:${r*1.15}px">${s.n}</text></g>`};
 const lblpos={r:[22,5,'start'],l:[-22,5,'end'],b:[0,34,'middle']};
-ak.innerHTML=AK.map(s=>{const p=lblpos[s.lab];const c=C(s);return `<text class="lbl" x="${c[0]+p[0]}" y="${c[1]+p[1]}" text-anchor="${p[2]}">${esc(s.name.split(',')[0])}</text>`}).join('')+AK.slice().sort((a,b)=>C(a)[1]-C(b)[1]).map(s=>pin(s,16)).join('');
+ak.innerHTML=L3.map(s=>`<circle class="pin dot" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}" cx="${s.x[0]}" cy="${s.x[1]}" r="7"><title>${esc(s.name)}</title></circle>`).join('')+AK.map(s=>{const p=lblpos[s.lab];const c=C(s);return `<text class="lbl" x="${c[0]+p[0]}" y="${c[1]+p[1]}" text-anchor="${p[2]}">${esc(s.name.split(',')[0])}</text>`}).join('')+AK.slice().sort((a,b)=>C(a)[1]-C(b)[1]).map(s=>pin(s,16)).join('');
 na.innerHTML=NA.map(s=>pin(s,16)).join('');
 const li=(s,o)=>`<li><button type="button" data-id="${s.id}" aria-pressed="false"><span class="n${o?' o':''}">${s.n}</span><span>${esc(s.name)}</span></button></li>`;
 document.getElementById('akl').innerHTML=AK.map(s=>li(s)).join('');
+document.getElementById('c3l').innerHTML=L3.map(s=>`<li><button type="button" data-id="${s.id}" aria-pressed="false">${esc(s.name)}</button></li>`).join('');
 document.getElementById('nal').innerHTML=NA.map(s=>li(s,1)).join('');
 na.querySelectorAll('circle').forEach(c=>c.style.fill='var(--glac)');
-const all=[...AK,...NA];
+const all=[...AK,...L3,...NA];
 function pick(id){
   const s=all.find(v=>v.id===id);if(!s)return;
   document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.id===id));
-  document.querySelectorAll('.sites button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  document.querySelectorAll('.sites button,.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
   det.innerHTML=(s.img?`<img src="${s.img}" alt="${esc(s.alt)}">`:'')+`<div class="b"><p class="small" style="margin:0;color:var(--glac);font-weight:600">${esc(s.k)}</p><h3>${esc(s.name)}</h3><p style="margin:0">${esc(s.d)}</p></div>`;
 }
-document.addEventListener('click',e=>{const t=e.target.closest('.pin,.sites button');if(t)pick(t.dataset.id)});
+document.addEventListener('click',e=>{const t=e.target.closest('.pin,.sites button,.chips button');if(t)pick(t.dataset.id)});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.id)}});
 pick('eklutna');
 
