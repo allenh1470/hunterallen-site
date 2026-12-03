@@ -49,11 +49,11 @@ a{color:var(--glac)}img{max-width:100%;display:block}
 </nav>
 <header class="hero">
   <div class="slides" id="slides">
-    <img class="on" src="img/dsc06158.jpg" alt="Rainbow over a turquoise glacier-fed lake in Alaska" fetchpriority="high">
-    <img src="img/dsc05190.jpg" alt="Turquoise glacial lake" loading="lazy">
-    <img src="img/dsc04135.jpg" alt="Crossing glacier ice" loading="lazy">
-    <img src="img/dsc04787.jpg" alt="Coring raft on a glacial lake" loading="lazy">
-    <img src="img/dsc06246.jpg" alt="Glacier-fed lake below mountains" loading="lazy">
+    <img class="on" src="dsc06158.jpg" alt="Rainbow over a turquoise glacier-fed lake in Alaska" fetchpriority="high">
+    <img src="dsc05190.jpg" alt="Turquoise glacial lake" loading="lazy">
+    <img src="dsc04135.jpg" alt="Crossing glacier ice" loading="lazy">
+    <img src="dsc04787.jpg" alt="Coring raft on a glacial lake" loading="lazy">
+    <img src="dsc06246.jpg" alt="Glacier-fed lake below mountains" loading="lazy">
   </div>
   <div class="t">
     <h1>Hunter Allen</h1>
@@ -71,7 +71,7 @@ a{color:var(--glac)}img{max-width:100%;display:block}
 @media(max-width:640px){.about{grid-template-columns:1fr}.about figure{max-width:300px}}
 </style>
 <section class="band" id="about"><div class="wrap about">
-  <figure><img src="img/headshot2.jpg" alt="Hunter Allen smiling in a rain shell below glaciated peaks"></figure>
+  <figure><img src="headshot2.jpg" alt="Hunter Allen smiling in a rain shell below glaciated peaks"></figure>
   <div>
     <h2>About</h2>
     <p>Hunter Allen is a PhD candidate in Earth Science &amp; Environmental Sustainability at Northern Arizona University, advised by Dr. Darrell Kaufman. He studies proglacial lakes in Alaska, using rock flour (the fine sediment that glaciers grind from bedrock) as a proxy for glacier change through the Holocene.</p>
@@ -98,19 +98,19 @@ a{color:var(--glac)}img{max-width:100%;display:block}
 <section class="band" id="research"><div class="wrap">
   <h2>Research</h2>
   <div class="res">
-    <article><img src="img/eklutna_r_canyon_exposure.jpg" alt="Sediment exposure in the Eklutna River canyon" loading="lazy"><div class="b">
+    <article><img src="eklutna_r_canyon_exposure.jpg" alt="Sediment exposure in the Eklutna River canyon" loading="lazy"><div class="b">
       <p class="k">Chapter 1 · published 2026</p><h3>Holocene glacier fluctuations at Eklutna Lake</h3>
       <p>A 9.6 kyr, 11.15 m multi-proxy sediment record from an ice-distal proglacial lake in the Chugach Mountains. Grain size, geochemistry and productivity indicators, dated with radiocarbon, event markers and tephra (including two newly documented tephras), show glaciers were likely absent or confined to cirques until 5.5 ka, then expanded stepwise to near-modern limits by ~4 ka.</p>
       <p><a href="https://doi.org/10.1016/j.quascirev.2026.110107">Quaternary Science Reviews 390, 110107</a></p></div></article>
-    <article><img src="img/dsc04787.jpg" alt="Coring raft on a glacial lake" loading="lazy"><div class="b">
+    <article><img src="dsc04787.jpg" alt="Coring raft on a glacial lake" loading="lazy"><div class="b">
       <p class="k">Chapter 2 · in preparation</p><h3>Allison Lake and a Northeast Pacific climate shift</h3>
       <p>A late Holocene glacier reconstruction from Allison Lake, near Valdez, that points to a major Northeast Pacific climate shift around 1,500 years ago. The same cores also record shaking near the epicentre of the 1964 Great Alaska Earthquake, studied with USGS collaborators.</p>
       <p class="small">Target journal: Geophysical Research Letters</p></div></article>
-    <article><img src="img/dsc06246.jpg" alt="Turquoise glacier-fed lake below mountains" loading="lazy"><div class="b">
+    <article><img src="dsc06246.jpg" alt="Turquoise glacier-fed lake below mountains" loading="lazy"><div class="b">
       <p class="k">Chapter 3 · in preparation</p><h3>Linking lake sediments to glacier change across Alaska</h3>
       <p>Surface sediments from proglacial lakes across Alaska, compared with modelled glacier coverage of each catchment, test how directly rock-flour proxies track the size of the ice upstream, which is key to reading older records with confidence.</p>
       <p class="small">Target journal: Communications Earth &amp; Environment</p></div></article>
-    <article><img src="img/img_7197.jpg" alt="Sampling a coastal dune bluff on Nunivak Island" loading="lazy"><div class="b">
+    <article><img src="img_7197.jpg" alt="Sampling a coastal dune bluff on Nunivak Island" loading="lazy"><div class="b">
       <p class="k">MS thesis · UMass Amherst, 2023</p><h3>Paleoenvironments of the outer Yukon-Kuskokwim Delta</h3>
       <p>Loess exposures at Kongiganak and Mekoryuk record a loess plateau built during Marine Isotope Stage 3, refining relative sea-level history. On Nunivak Island, the first late Holocene lake record (core MK07, with charcoal) and dune chronologies give early estimates of long-term coastal erosion.</p></div></article>
   </div>
@@ -234,8 +234,8 @@ a{color:var(--glac)}img{max-width:100%;display:block}
     <h2>Outreach</h2>
     <p>During the 2022 field season on the Yukon-Kuskokwim Delta, Hunter met with community leaders, officials, businesses and teachers in Kongiganak and Mekoryuk, and taught in middle- and high-school classrooms, bringing sediment cores, maps and the questions the research was asking about permafrost, flooding and coastal change.</p>
     <div class="outpics">
-      <img src="img/dsc03219.jpg" alt="Classroom visit with sediment cores" loading="lazy">
-      <img src="img/img_7191.jpg" alt="Demonstrating a sediment core to students" loading="lazy">
+      <img src="dsc03219.jpg" alt="Classroom visit with sediment cores" loading="lazy">
+      <img src="img_7191.jpg" alt="Demonstrating a sediment core to students" loading="lazy">
     </div>
     <h3>Honours, awards and grants</h3>
     <ul class="awards">
@@ -316,7 +316,7 @@ function pick(id){
   const s=all.find(v=>v.id===id);if(!s)return;
   document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.id===id));
   document.querySelectorAll('.sites button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
-  det.innerHTML=(s.img?`<img src="img/${s.img}" alt="${esc(s.alt)}">`:'')+`<div class="b"><p class="small" style="margin:0;color:var(--glac);font-weight:600">${esc(s.k)}</p><h3>${esc(s.name)}</h3><p style="margin:0">${esc(s.d)}</p></div>`;
+  det.innerHTML=(s.img?`<img src="${s.img}" alt="${esc(s.alt)}">`:'')+`<div class="b"><p class="small" style="margin:0;color:var(--glac);font-weight:600">${esc(s.k)}</p><h3>${esc(s.name)}</h3><p style="margin:0">${esc(s.d)}</p></div>`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('.pin,.sites button');if(t)pick(t.dataset.id)});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.id)}});
@@ -328,7 +328,7 @@ const PH=[
  ['dsc06158.jpg','Rainbow over a glacier-fed lake'],['dsc04787.jpg','The coring raft on a proglacial lake'],['monica_hunter_prep_ing_corer_portage_l.jpg','Prepping the corer at Portage Lake'],['dsc04135.jpg','Crossing glacier ice to reach a site'],['dsc05190.jpg','Rock flour turns glacial lakes turquoise'],['hunter_w__schmidt_hammer.jpg','Schmidt hammer testing on bedrock'],['dsc04054.jpg','A cold river crossing'],['dsc05098.jpg','A glacier terminus feeding its lake'],['carbonate_fen_eklutna_l.jpg','Carbonate fen near Eklutna Lake'],['eklutna_r_canyon_exposure.jpg','Eklutna River canyon exposure'],['dsc04236.jpg','Drilling rock on a ridge'],['dsc05136.jpg','Describing a soil pit'],['dsc06068.jpg','Glacial lake below the peaks'],['dsc06191.jpg','Rock hammer in hand'],['img_2695.jpg','Field team on the ridge'],['img_2704.jpg','Field team on the ridge'],['dsc05267.jpg','A lake still under ice'],['dsc06018.jpg','Milky blue meltwater'],['dsc03330.jpg','Tundra and a crater lake, Nunivak Island'],['dsc03343.jpg','Village harbour on the Yukon-Kuskokwim Delta'],['dsc03244.jpg','Sharing cores in the classroom'],['dsc03239.jpg','Classroom visit'],['img_7197.jpg','Sampling a coastal dune bluff'],['dsc06225.jpg','Glacial lake from above'],['dsc06340.jpg','Late-lingering snow on alpine slopes'],['dsc04249.jpg','On the glacier']
 ];
 const strip=document.getElementById('strip');
-strip.innerHTML=PH.map((p,i)=>`<figure><img src="img/${p[0]}" alt="${esc(p[1])}" loading="${i<2?'eager':'lazy'}"></figure>`).join('');
+strip.innerHTML=PH.map((p,i)=>`<figure><img src="${p[0]}" alt="${esc(p[1])}" loading="${i<2?'eager':'lazy'}"></figure>`).join('');
 const figs=()=>[...strip.children];
 function cur(){const l=strip.scrollLeft;let best=0,d=1e9;figs().forEach((f,i)=>{const dd=Math.abs(f.offsetLeft-strip.offsetLeft-l);if(dd<d){d=dd;best=i}});return best}
 function go(k){const f=figs(),i=Math.max(0,Math.min(f.length-1,cur()+k));strip.scrollTo({left:f[i].offsetLeft-strip.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
